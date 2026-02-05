@@ -19,16 +19,16 @@ public class DatabaseQueryService {
         String sql = readSqlFile("find_max_projects_client_db.sql");
         List<MaxProjectCountClient> result = new ArrayList<>();
 
-        ResultSet rs = Database.getInstance()
-                .getConnection()
-                .createStatement()
-                .executeQuery(sql);
+        try(Connection conn = Database.getInstance().getConnection();
+        PreparedStatement ps = conn.prepareStatement(sql);
+        ResultSet rs = ps.executeQuery()) {
 
-        while (rs.next()) {
-            result.add(new MaxProjectCountClient(
-                    rs.getString("name"),
-                    rs.getInt("project_count")
-            ));
+            while (rs.next()) {
+                result.add(new MaxProjectCountClient(
+                        rs.getString("name"),
+                        rs.getInt("project_count")
+                ));
+            }
         }
         return result;
     }
@@ -38,16 +38,16 @@ public class DatabaseQueryService {
         String sql = readSqlFile("find_max_salary_worker.sql");
         List<MaxSalaryWorker> result = new ArrayList<>();
 
-        ResultSet rs = Database.getInstance()
-                .getConnection()
-                .createStatement()
-                .executeQuery(sql);
+        try(Connection conn = Database.getInstance().getConnection();
+            PreparedStatement ps = conn.prepareStatement(sql);
+            ResultSet rs = ps.executeQuery()) {
 
-        while (rs.next()) {
-            result.add(new MaxSalaryWorker(
-                    rs.getString("name"),
-                    rs.getInt("salary")
-            ));
+            while (rs.next()) {
+                result.add(new MaxSalaryWorker(
+                        rs.getString("name"),
+                        rs.getInt("salary")
+                ));
+            }
         }
         return result;
     }
@@ -57,16 +57,16 @@ public class DatabaseQueryService {
         String sql = readSqlFile("find_longest_project.sql");
         List<LongestProject> result = new ArrayList<>();
 
-        ResultSet rs = Database.getInstance()
-                .getConnection()
-                .createStatement()
-                .executeQuery(sql);
+        try(Connection conn = Database.getInstance().getConnection();
+            PreparedStatement ps = conn.prepareStatement(sql);
+            ResultSet rs = ps.executeQuery()) {
 
-        while (rs.next()) {
-            result.add(new LongestProject(
-                    rs.getString("name"),
-                    rs.getInt("month_count")
-            ));
+            while (rs.next()) {
+                result.add(new LongestProject(
+                        rs.getString("name"),
+                        rs.getInt("month_count")
+                ));
+            }
         }
         return result;
     }
@@ -76,17 +76,17 @@ public class DatabaseQueryService {
         String sql = readSqlFile("find_youngest_eldest_workers.sql");
         List<YoungestEldestWorker> result = new ArrayList<>();
 
-        ResultSet rs = Database.getInstance()
-                .getConnection()
-                .createStatement()
-                .executeQuery(sql);
+        try(Connection conn = Database.getInstance().getConnection();
+            PreparedStatement ps = conn.prepareStatement(sql);
+            ResultSet rs = ps.executeQuery()) {
 
-        while (rs.next()) {
-            result.add(new YoungestEldestWorker(
-                    rs.getString("type"),
-                    rs.getString("name"),
-                    rs.getDate("birthday").toLocalDate()
-            ));
+            while (rs.next()) {
+                result.add(new YoungestEldestWorker(
+                        rs.getString("type"),
+                        rs.getString("name"),
+                        rs.getDate("birthday").toLocalDate()
+                ));
+            }
         }
         return result;
     }
@@ -96,16 +96,16 @@ public class DatabaseQueryService {
         String sql = readSqlFile("print_project_prices.sql");
         List<ProjectPrice> result = new ArrayList<>();
 
-        ResultSet rs = Database.getInstance()
-                .getConnection()
-                .createStatement()
-                .executeQuery(sql);
+        try(Connection conn = Database.getInstance().getConnection();
+            PreparedStatement ps = conn.prepareStatement(sql);
+            ResultSet rs = ps.executeQuery()) {
 
-        while (rs.next()) {
-            result.add(new ProjectPrice(
-                    rs.getString("name"),
-                    rs.getInt("price")
-            ));
+            while (rs.next()) {
+                result.add(new ProjectPrice(
+                        rs.getString("name"),
+                        rs.getInt("price")
+                ));
+            }
         }
         return result;
     }
